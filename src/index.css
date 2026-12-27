@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@source not "../docs";
+
+:root {
+  --cv-primary: #C8560C;
+  --cv-primary-dark: #A84506;
+  --cv-primary-ink: #9A3D06;
+  --cv-on-primary: #FFFFFF;
+  --cv-accent: #FF9233;
+  --cv-light-green: #F27B21;
+  --cv-sage: #78716C;
+  --cv-sage-dark: #44403C;
+  --cv-sage-soft: #F3EFEA;
+  --cv-dark-surface: #0B0C0F;
+  --cv-dark-card: #16181D;
+  --cv-canvas: #F8F7F4;
+  --cv-border: #D6D1C7;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 7.5rem;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+}
+
+.wood-grain-band {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(242, 123, 33, 0.04) 0px,
+      rgba(242, 123, 33, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(242, 123, 33, 0.18) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 12% 85%,
+      rgba(200, 86, 12, 0.14) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #07080A 0%, #0B0C0F 52%, #15171C 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@keyframes voiceBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
